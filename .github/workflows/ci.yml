@@ -18,7 +18,7 @@ jobs:
       - name: Install lightweight CPU torch & test dependencies
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install fastapi uvicorn pydantic numpy pyyaml pytest httpx scikit-learn xgboost
+          pip install fastapi uvicorn pydantic numpy pandas pyyaml pytest httpx scikit-learn xgboost
       - name: Run CFRNet architecture & FastAPI policy allocation tests
         run: |
           PYTHONPATH=. pytest -v
