@@ -1,0 +1,17 @@
+seed: 42
+data:
+  n_samples: 4000
+  n_features: 20
+  test_size: 0.25
+  confounding_strength: 1.4
+
+tarnet:
+  hidden_dim: 128
+  rep_dim: 64
+  epochs: 45
+  batch_size: 128
+  lr: 1.5e-3
+  mmd_weight: 0.25
+
+policy:
+  default_budget_fraction: 0.30

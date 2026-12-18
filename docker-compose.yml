@@ -1,0 +1,11 @@
+services:
+  causal-uplift-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: causal-uplift-policy-api
+    ports:
+      - "8000:8000"
+    environment:
+      - CAUSAL_CKPT_PATH=checkpoints/cfrnet_causal_model.pt
+    restart: unless-stopped
