@@ -1,0 +1,24 @@
+name: CausalUplift-Engine CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-cfrnet-and-policy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight CPU torch & test dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install fastapi uvicorn pydantic numpy pyyaml pytest httpx scikit-learn xgboost
+      - name: Run CFRNet architecture & FastAPI policy allocation tests
+        run: |
+          PYTHONPATH=. pytest -v
